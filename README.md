@@ -15,17 +15,18 @@ https://www.kaggle.com/datasets/mahoora00135/flights
 
 ## install all dependencies
 ```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-## new notebooks lab
+## Run new python notebooks lab
 ```bash
-python -m pip install --upgrade pip
-pip install jupyterlab
 jupyter lab
 ```
-
-
+open python notebook lab on web browser
+```
+http://localhost:8888/lab
+```
 
 ## how to run notebooks
 

@@ -1,0 +1,11 @@
+pet_id,name,specie,sex,weight,age,email
+1,Tiger,cat,male,5,6,tiger@gmail.com
+2,Mermelade,cat,female,4,5,mermelade@gmail.com
+3,Claws,cat,female,3.5,4,claws@gmail.com
+4,Beauty,cat,female,3,3,beauty@gmail.com
+5,Hunter,dog,male,25,10,hunter@hotmail.com
+6,Flower,dog,female,20,9,flower@hotmail.com
+7,Gladiator,dog,male,18,8,gladiator@hotmail.com
+8,Honey,dog,female,15,7,honey@hotmail.com
+9,Wrestler,cat,male,17,6,
+10,Strawberry,dog,female,10,5,

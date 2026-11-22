@@ -13,18 +13,15 @@ https://www.kaggle.com/datasets/tylerx/flights-and-airports-data
 https://www.kaggle.com/datasets/mahoora00135/flights
 
 
-## install pyspark
+## install all dependencies
+```bash
+pip install -r requirements.txt
 ```
-pip install pyspark[sql]
-```
-
 
 ## new notebooks lab
-```
- 
+```bash
 python -m pip install --upgrade pip
 pip install jupyterlab
-
 jupyter lab
 ```
 
@@ -35,14 +32,19 @@ jupyter lab
 goto your folder
 and run jupyter
 
-```
+```bash
 cd /home/art/git/data_engineer
 jupyter notebook
 ```
 
+## install pyspark
+```bash
+pip install pyspark[sql]
+```
+
 ## beam installation
 
-```
+```bash
 pip install apache-beam
 pip install "apache-beam[interactive]" graphviz notebook
 pip install apache-beam beam-postgres-connector
@@ -51,12 +53,12 @@ pip install apache-beam beam-nugget psycopg2-binary
 ```
 
 ## delete checkpoint files
-```
+```bash
 find . -type f -name "*checkpoint*" -delete
 ```
 
 If they are directories (like .ipynb_checkpoints):
-```
+```bash
 find . -type d -name "*checkpoint*" -exec rm -rf {} +
 ```
 find . -type f -name "*.delta.crc" -delete
@@ -64,12 +66,12 @@ find . -type d -name "*checkpoint*" -exec rm -rf {} +
 
 
 ## unmask the shadows
-```
+```bash
 find . -name "*.crc" -o -name "*checkpoint*"
 ```
 
 ## delete crc files
-```
+```bash
 find . -name "*.crc" -o -name "*checkpoint*" -delete
 ```
 

@@ -12,11 +12,12 @@ googleapis-common-protos
 
 pyspark
 pyspark[sql]
-pyspark[pandas_on_spark] plotly
+pyspark[pandas_on_spark]
 pyspark[connect]
 findspark
 
 apache-beam
 apache-beam[gcp,test.docs,psycopg2-binary]
 
-
+jupyterlab
+plotly

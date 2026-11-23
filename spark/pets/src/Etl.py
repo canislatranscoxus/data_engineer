@@ -13,6 +13,10 @@ from Transformer    import Transformer
 from Loader         import Loader
 
 class Etl:
+    spark       = None
+    extractor   = None
+    transformer = None
+    loader      = None
 
     def create_spark_session(self):
         try:
@@ -26,6 +30,7 @@ class Etl:
             raise
 
     def extract(self, pets_raw_path ):
+        # read the csv input file and return as output a pyspark dataframe
         try:
             df = self.extractor.extract( pets_raw_path )
             return df
@@ -36,31 +41,37 @@ class Etl:
     def transform(self, df ):
         # this method take as input the raw pets dataframe, and return a dictionary with two dataframes, one is the pets_clean and the other pets_errors.
         try:
-            df_dict = {
-                'pets_clean' : None,
-                'pets_errors': None,
-            }
+            my_dict = self.transformer.transform( df )
 
-            return df_dict
+            print( 'Clean rows' )
+            my_dict[ 'pets_clean'  ].show( 10, False )
+
+            print( 'Errors rows' )
+            my_dict[ 'pets_errors' ].show( 10, False )
+
+            return my_dict
         except Exception as e:
             logging.error( 'Etl.transform(), error: {}'.format( e ) )
             raise
 
 
-    def load(self, df_dict, pets_clean_path, pet_errors_path ):
+    def load(self, my_dict ):
+        # this method take as input a dictionary with the dataframes and the target paths, and save the data as csv files.
         try:
-            pass
+            self.loader.load( my_dict )
         except Exception as e:
             logging.error( 'Etl.load(), error: {}'.format( e ) )
             raise
 
 
-    def run( self, pets_raw_path, pets_clean_path, pet_errors_path ):
+    def run( self, pets_raw_path, pets_clean_path, pets_errors_path ):
         try:
 
             df = self.extract( pets_raw_path )
             my_dict= self.transform( df )
-            self.load( my_dict, pets_clean_path, pet_errors_path )
+            my_dict[ 'pets_clean_path'  ] = pets_clean_path
+            my_dict[ 'pets_errors_path' ] = pets_errors_path
+            self.load( my_dict  )
 
         except Exception as e:
             logging.error( 'Etl.run(), error: {}'.format( e ) )
@@ -70,7 +81,6 @@ class Etl:
     def __init__(self):
         try:
             self.spark       = self.create_spark_session()
-
             self.extractor   = Extractor( self.spark )
             self.transformer = Transformer()
             self.loader      = Loader()

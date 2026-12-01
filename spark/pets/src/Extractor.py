@@ -1,6 +1,12 @@
 import logging
 import pandas as pd
 
+import findspark
+findspark.init()
+
+import pyspark
+from pyspark.sql            import SparkSession
+
 
 class Extractor:
 
@@ -13,8 +19,6 @@ class Extractor:
                   .load( pets_raw_path )
                   )
 
-            df.show( 10, False )
-
             return df
         except Exception as e:
             logging.error( 'Extractor.extract(), error: {}'.format(e))
@@ -23,7 +27,12 @@ class Extractor:
 
     def __init__(self, spark ):
         try:
-            self.spark = spark
+            #if type( spark ) == SparkSession:
+            if isinstance(spark, SparkSession):
+                self.spark = spark
+            else:
+                raise TypeError( 'spark is not a SparkSession')
+
         except Exception as e:
             logging.error( 'Extractor.__init__(), error: {}'.format(e))
             raise

@@ -33,10 +33,10 @@ class Transformer(object):
 
     def apply_validattion_rules(self, df_raw ):
         try:
-            # apply pet_id rule
+            # apply rule pet_id column is not null
             df = df_raw.withColumn( 'valid_pet_id', F.expr( 'pet_id is not null' ) )
 
-            # apply email rule
+            # apply rule email column must be valid
             email_regex = r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$"
             df = df.withColumn( 'valid_email',
                 F.expr( f'''
@@ -72,8 +72,8 @@ class Transformer(object):
             df_errors = self.get_errors_rows( df )
 
             result = {
-                'pets_clean': df_clean,
-                'pets_errors': df_errors,
+                'pets_clean' : { 'df' : df_clean  },
+                'pets_errors': { 'df' : df_errors },
             }
             return result
 

@@ -1,3 +1,23 @@
+'''
+script: main.py
+
+description: This is the main script to run the Etl pipeline.
+
+usage: Call this main script and pass the parameters for the
+        pets_raw_path = input csv
+        pets_clean_path = input csv
+        pets_errors_path = input csv
+
+    example:
+
+    python main.py \
+    --pets_raw_path    '/home/art/git_x/data_engineer/spark/pets/data/input/pets_raw.csv' \
+    --pets_clean_path  '/home/art/git_x/data_engineer/spark/pets/data/quality/pets_clean' \
+    --pets_errors_path '/home/art/git_x/data_engineer/spark/pets/data/quality/pets_errors'
+
+'''
+
+
 import argparse
 from Etl import Etl
 

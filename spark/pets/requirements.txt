@@ -1,6 +1,11 @@
 # references
 # https://spark.apache.org/docs/latest/api/python/getting_started/install.html
 
+# unit test
+pytest
+pytest-mock
+pytest-cov
+
 # spark dependencies
 py4j
 pandas

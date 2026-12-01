@@ -1,6 +1,6 @@
 import logging
-import findspark
 
+import findspark
 findspark.init()
 
 import pyspark
@@ -8,9 +8,9 @@ from pyspark.sql            import SparkSession
 from pyspark.sql.functions  import col, explode, udf
 from pyspark.sql.types      import Row, StringType, LongType, ArrayType
 
-from Extractor      import Extractor
-from Transformer    import Transformer
-from Loader         import Loader
+from src.Extractor      import Extractor
+from src.Transformer    import Transformer
+from src.Loader         import Loader
 
 class Etl:
     spark       = None
@@ -42,13 +42,6 @@ class Etl:
         # this method take as input the raw pets dataframe, and return a dictionary with two dataframes, one is the pets_clean and the other pets_errors.
         try:
             my_dict = self.transformer.transform( df )
-
-            print( 'Clean rows' )
-            my_dict[ 'pets_clean'  ].show( 10, False )
-
-            print( 'Errors rows' )
-            my_dict[ 'pets_errors' ].show( 10, False )
-
             return my_dict
         except Exception as e:
             logging.error( 'Etl.transform(), error: {}'.format( e ) )
@@ -58,7 +51,7 @@ class Etl:
     def load(self, my_dict ):
         # this method take as input a dictionary with the dataframes and the target paths, and save the data as csv files.
         try:
-            self.loader.load( my_dict )
+            self.loader.load_many( my_dict )
         except Exception as e:
             logging.error( 'Etl.load(), error: {}'.format( e ) )
             raise
@@ -69,8 +62,8 @@ class Etl:
 
             df = self.extract( pets_raw_path )
             my_dict= self.transform( df )
-            my_dict[ 'pets_clean_path'  ] = pets_clean_path
-            my_dict[ 'pets_errors_path' ] = pets_errors_path
+            my_dict[ 'pets_clean'  ][ 'file_path' ] = pets_clean_path
+            my_dict[ 'pets_errors' ][ 'file_path' ] = pets_errors_path
             self.load( my_dict  )
 
         except Exception as e:

@@ -23,7 +23,7 @@ An end-to-end Batch data pipeline designed to inspect data, apply a set of valid
 
 ## Tech Stack
 * **Cloud & Data:** Pyspark, Jupyter notebooks, Python
-* **Application & Language:** Python 3.11+, pySQL, plotly
+* **Application & Language:** Python 3.11+, pySQL, plotly, pytest
 
 ---
 

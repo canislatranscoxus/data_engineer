@@ -56,10 +56,7 @@ def test_load():
     shutil.rmtree( dir_path, ignore_errors=True)
 
 
-
-
-
-def test_load_bad(caplog):
+def test_load_bad( caplog):
     # test when df is None
     loader = Loader()
 
@@ -68,7 +65,6 @@ def test_load_bad(caplog):
             loader.load(None, 123)
 
     assert any("Loader.load(), error:" in record.message for record in caplog.records)
-
 
 
 def test_load_many():
@@ -126,6 +122,7 @@ def test_load_many_bad(caplog):
         with pytest.raises(AttributeError, match="'NoneType' object has no attribute 'items'"):
             loader.load_many(None)
 
+    # get error msg from caplog
     error_messages = [
         record.message
         for record in caplog.records

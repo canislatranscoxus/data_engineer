@@ -65,10 +65,12 @@ class Etl:
             my_dict[ 'pets_clean'  ][ 'file_path' ] = pets_clean_path
             my_dict[ 'pets_errors' ][ 'file_path' ] = pets_errors_path
             self.load( my_dict  )
+            return 0
 
         except Exception as e:
             logging.error( 'Etl.run(), error: {}'.format( e ) )
-            raise
+            #raise
+            return 1
 
 
     def __init__(self):

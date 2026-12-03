@@ -12,8 +12,10 @@ class Transformer(object):
     def get_clean_rows(self, df_raw):
         try:
             cols_to_drop = [ 'valid_pet_id', 'valid_email', 'dq_passed' ]
-            df = df_raw.filter( 'dq_passed = True' )
-            df.drop( *cols_to_drop )
+            df = ( df_raw
+                   .filter( 'dq_passed = True' )
+                   .drop( *cols_to_drop )
+                 )
             return df
 
         except Exception as e:
@@ -23,7 +25,12 @@ class Transformer(object):
 
     def get_errors_rows(self, df_raw):
         try:
-            df = df_raw.filter( 'dq_passed = False' )
+            cols_to_drop = ['valid_pet_id', 'valid_email', 'dq_passed']
+            df = ( df_raw
+                   .filter( 'dq_passed = False' )
+                   .drop(*cols_to_drop)
+                 )
+
             return df
 
         except Exception as e:
